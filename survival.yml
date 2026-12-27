@@ -1,0 +1,16 @@
+name: Data Survival Check
+on:
+  pull_request:
+    paths: ['schemas/**', '**/*.kt', 'datasurvive.yml', 'datasurvive/**', 'action.yml']
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./
+

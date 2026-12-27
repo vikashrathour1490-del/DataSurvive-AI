@@ -1,0 +1,77 @@
+{
+  "name": "datasurvive",
+  "displayName": "DataSurvive AI",
+  "publisher": "datasurvive-local",
+  "version": "0.4.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onView:datasurvive.tasks"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "datasurvive.c0",
+        "title": "Scan Project",
+        "category": "DataSurvive"
+      },
+      {
+        "command": "datasurvive.c1",
+        "title": "Compare Schemas",
+        "category": "DataSurvive"
+      },
+      {
+        "command": "datasurvive.c2",
+        "title": "Run Migration Test",
+        "category": "DataSurvive"
+      },
+      {
+        "command": "datasurvive.c3",
+        "title": "Open Dashboard",
+        "category": "DataSurvive"
+      },
+      {
+        "command": "datasurvive.c4",
+        "title": "Analyze Selected Migration",
+        "category": "DataSurvive"
+      },
+      {
+        "command": "datasurvive.c5",
+        "title": "Preview Suggested Fix",
+        "category": "DataSurvive"
+      },
+      {
+        "command": "datasurvive.c6",
+        "title": "Run Time Machine",
+        "category": "DataSurvive"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "datasurvive.tasks",
+          "name": "DataSurvive AI"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DataSurvive",
+      "properties": {
+        "datasurvive.executable": {
+          "type": "string",
+          "default": "datasurvive",
+          "scope": "machine",
+          "description": "Absolute path to trusted installed CLI or datasurvive on PATH"
+        }
+      }
+    }
+  }
+}
+

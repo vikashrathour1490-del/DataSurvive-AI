@@ -1,0 +1,2 @@
+rules: [{table: mood_entries, remove: [legacy]}]
+testing: {records: 10}

@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "entities": [
+      {
+        "tableName": "user_preferences",
+        "createSql": "CREATE TABLE `${TABLE_NAME}` (id INTEGER PRIMARY KEY NOT NULL, name TEXT NOT NULL)"
+      },
+      {
+        "tableName": "mood_entries",
+        "createSql": "CREATE TABLE `${TABLE_NAME}` (id INTEGER PRIMARY KEY NOT NULL, journal TEXT NOT NULL, created_at INTEGER NOT NULL, mood_score INTEGER NOT NULL, legacy TEXT, user_id INTEGER NOT NULL, FOREIGN KEY(user_id) REFERENCES user_preferences(id))"
+      },
+      {
+        "tableName": "daily_streaks",
+        "createSql": "CREATE TABLE `${TABLE_NAME}` (id INTEGER PRIMARY KEY NOT NULL, days INTEGER NOT NULL)"
+      },
+      {
+        "tableName": "relaxation_sessions",
+        "createSql": "CREATE TABLE `${TABLE_NAME}` (id INTEGER PRIMARY KEY NOT NULL, duration REAL NOT NULL)"
+      }
+    ]
+  }
+}
