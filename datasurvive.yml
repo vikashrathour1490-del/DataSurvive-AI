@@ -1,0 +1,7 @@
+version: 1
+database: {type: room}
+testing: {records: 10, seed: 42}
+rules:
+  - table: mood_entries
+    identity: id
+    rename: {note: journal}

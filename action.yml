@@ -1,0 +1,45 @@
+name: DataSurvive
+description: Test adjacent SQL upgrades from each supplied Room version
+inputs:
+  threshold:
+    description: Minimum severity
+    default: High
+  annotations:
+    description: Add workflow annotations
+    default: 'false'
+  directory:
+    description: Version directory
+    default: schemas
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - shell: bash
+      env:
+        LEVEL: ${{ inputs.threshold }}
+        NOTES: ${{ inputs.annotations }}
+        DIR: ${{ inputs.directory }}
+      run: |
+        python -m pip install --no-build-isolation -r "$GITHUB_ACTION_PATH/requirements-ci.txt"
+        python -m pip install --no-build-isolation --no-deps "$GITHUB_ACTION_PATH"
+        args=()
+        if [[ "$NOTES" == true ]]; then args+=(--annotations); fi
+        datasurvive test --all-versions --directory "$DIR" --threshold "$LEVEL" "${args[@]}"
+    - if: always()
+      shell: bash
+      run: |
+        echo "## DataSurvive SQLite simulation" >> "$GITHUB_STEP_SUMMARY"
+        python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+        import glob,json
+        for path in glob.glob("reports/from-*.json"):
+            r=json.load(open(path))
+            print("-",r["path"],r["status"],r["preserved"],"/",r["tested"],"synthetic rows")
+        PY
+    - if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: datasurvive
+        path: reports/from-*
+
